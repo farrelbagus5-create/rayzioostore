@@ -1,0 +1,26 @@
+RAYZIOOSTORE - WEBSITE TERGABUNG
+
+Cara membuka:
+1. Ekstrak seluruh isi ZIP.
+2. Buka file index.html untuk halaman Home.
+3. Gunakan menu navigasi di header/footer untuk berpindah halaman.
+
+Halaman utama:
+- index.html (Home)
+- toko.html
+- jasa.html
+- menu.html
+- blog.html
+- kontak.html
+- portofolio.html
+
+Halaman detail jasa:
+- perakitan.html
+- panel-lining.html
+- decal.html
+- topcoat.html
+- custom-paint.html
+
+Artikel Blog berada di folder artikel/.
+Jangan memindahkan file HTML keluar dari foldernya atau memisahkan folder aset,
+karena halaman menggunakan jalur relatif ke gambar dan file pendukung.

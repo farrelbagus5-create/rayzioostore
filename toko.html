@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko - RayziooSTORE</title>
+<style>
+:root{--red:#ef332d;--bg:#08090d;--panel:#101116;--white:#f7f7f8;--muted:#c6c6ca}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1220px,92%);margin:auto}
+.top{height:165px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.12)),url("Toko/Banner/atas.png") center/cover no-repeat;position:relative}
+.top-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-weight:800;font-size:25px;white-space:nowrap}
+.brand img{width:52px;height:52px;object-fit:contain}
+nav{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:800;text-transform:uppercase}
+nav a{transition:.2s}nav a:hover,nav a.current{color:var(--red)}
+nav a.current:after{content:"";display:block;height:2px;background:var(--red);margin-top:5px}
+.hero-banner{position:relative;margin:18px auto 30px;line-height:0;overflow:hidden;border-radius:5px;background:#08090d}
+.hero-banner-image{display:block;width:100%;height:auto;}
+.hero-banner-copy{position:absolute;left:5.2%;top:50%;transform:translateY(-50%);width:38%;line-height:1.35;color:#fff}
+.hero-banner-copy h1{font-size:clamp(25px,3vw,40px);line-height:1.05;margin:0 0 7px;text-transform:uppercase;font-weight:900}
+.hero-banner-copy h2{font-size:clamp(23px,2.8vw,36px);line-height:1.08;color:var(--red);margin:0 0 10px;text-transform:uppercase;font-weight:900}
+.hero-banner-copy p{font-size:clamp(11px,1.2vw,16px);font-weight:700;max-width:100%;margin:0;color:#f1f1f1}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:14px 0 58px}
+.trust-card{display:flex;align-items:center;justify-content:center;gap:12px;min-height:120px}
+.trust-card img{width:115px;height:115px;object-fit:contain;flex:none}
+.trust-card strong{display:block;font-size:16px;text-transform:uppercase}
+.trust-card span{display:block;font-size:13px;color:var(--muted);max-width:150px}
+.collection{padding:20px 0 55px}
+.eyebrow{color:var(--red);font-weight:900;letter-spacing:4px;font-size:13px;text-transform:uppercase}
+.collection h2{font-size:38px;margin:8px 0 10px;line-height:1.15}
+.sub{color:var(--muted);font-size:16px;margin:0 0 28px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.filters button{border:1px solid #252832;background:#101116;color:#fff;padding:12px 24px;border-radius:30px;font-size:15px;cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--red);border-color:var(--red)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.product{min-width:0;padding:0 0 20px}
+.product-img{width:100%;height:390px;background:#f3f3f3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:contain;display:block}
+.product-info{padding:18px 18px 0}
+.product-series{font-size:15px;color:#ff5145;font-weight:800;letter-spacing:.35px;text-transform:uppercase;margin:0 0 3px}.product-name{font-size:21px;color:#f5f5f5;margin:0 0 4px;font-weight:750;line-height:1.3}.product-scale{font-size:15px;color:#c9c9ce;margin:0 0 10px}
+.product-price{font-size:38px;font-weight:800;margin:8px 0 14px;line-height:1.15}
+.btn{display:inline-block;background:#e52327;color:white;padding:10px 27px;font-size:14px;min-width:118px;text-align:center}
+.btn:hover{background:#ff4549}
+.note{color:#aaa;font-size:12px;margin:25px 0 0}
+footer{background:#08090d;border-top:1px solid #17191f;padding:48px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.05fr;gap:42px}
+.footer-logo{width:280px;max-width:100%;height:auto;object-fit:contain;object-position:left center;margin:5px 0 16px}
+footer h3{font-size:28px;color:#ff4b32;margin:0 0 18px}
+footer h3.white{color:#fff}
+footer p{font-size:15px;color:#eee;margin:0 0 20px;max-width:330px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:0 0 15px;font-weight:700;font-size:15px}
+footer li:before{content:"›";color:#ff4b32;font-size:30px;line-height:0;vertical-align:-3px;margin-right:28px}
+.social-intro{margin-bottom:18px}
+.social{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.social a{display:flex;align-items:center;justify-content:center;width:52px;height:52px;color:white;font-size:23px;font-weight:800}
+.wa{background:#20c96b}.ig{background:#d83e9b}.fb{background:#2673d9}.yt{background:#ed2929}.tg{background:#21a8d7}.x{background:transparent}
+.copy{border-top:1px solid #25262b;text-align:center;color:#999;font-size:12px;margin-top:35px;padding-top:18px}
+@media(max-width:850px){.top{height:auto;min-height:170px}.top-inner{padding:18px 0;align-items:flex-start;flex-direction:column}.brand{flex-direction:row;align-items:center}.brand img{width:42px;height:42px}nav{gap:15px;flex-wrap:wrap}.trust{gap:8px}.trust-card{flex-direction:column;text-align:center}.trust-card img{width:90px;height:90px}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:92%}.hero-banner{margin:12px auto 24px;overflow:visible}.hero-banner-image{width:100%;height:auto}.hero-banner-copy{position:static;transform:none;width:100%;padding:18px 18px 20px;background:#0d0e13;line-height:1.4}.hero-banner-copy h1{font-size:27px}.hero-banner-copy h2{font-size:25px}.hero-banner-copy p{font-size:14px}.top{min-height:190px}nav{font-size:11px;gap:12px}.hero-copy h1{font-size:28px}.hero-copy h2{font-size:27px}.hero-copy p{font-size:14px}.trust{grid-template-columns:1fr;gap:8px;padding-bottom:35px}.trust-card{flex-direction:row;justify-content:flex-start;text-align:left;min-height:85px}.trust-card img{width:82px;height:82px}.collection h2{font-size:30px}.sub{font-size:14px}.filters{gap:7px}.filters button{padding:9px 14px;font-size:12px}.products{grid-template-columns:1fr;gap:25px}.product-img{height:320px}.product-info{padding:15px 8px 0}.product-price{font-size:32px}.footer-grid{grid-template-columns:1fr;gap:28px}footer h3{font-size:25px}.footer-logo{width:240px}}
+
+/* === RayziooSTORE unified footer === */
+.site-footer{background:radial-gradient(ellipse at 18% 20%,#171717 0,#090909 58%,#050505 100%);color:#f5f5f5;padding:48px 3.4% 28px;margin-top:0;border-radius:12px 12px 0 0;font-family:inherit}
+.site-footer *{box-sizing:border-box}.footer-grid{display:grid;grid-template-columns:1.22fr 1fr 1fr 1.18fr;gap:42px;max-width:1500px;margin:0 auto 36px}
+.footer-brand{text-align:left}.footer-brand .footer-logo{display:block;width:min(100%,290px);height:auto;object-fit:contain;object-position:left center;margin:0 0 22px}.footer-brand p,.footer-social-intro{font-size:16px;line-height:1.62;color:#e2e2e2;margin:0 0 14px}
+.footer-trust{display:grid;gap:14px;margin-top:24px}.trust-item{display:flex;align-items:center;gap:13px}.trust-icon{color:#f5222d;font-size:34px;line-height:1;min-width:48px;text-align:center}.trust-item strong{display:block;font-size:15px;line-height:1.3}.trust-item small{display:block;color:#ddd;font-size:13px;line-height:1.45;margin-top:3px}
+.footer-col h3{color:#f5222d;text-transform:uppercase;font-size:23px;line-height:1.2;margin:5px 0 26px;font-weight:800}.footer-col h3:after{content:"";display:block;width:44px;height:2px;background:#f5222d;margin-top:18px}
+.footer-link-list{list-style:none;padding:0;margin:0}.footer-link-list li{border-bottom:1px solid #303030}.footer-link-list a{display:flex;align-items:center;gap:15px;color:#f2f2f2;text-decoration:none;padding:14px 0;font-size:16px;transition:color .2s}.footer-link-list a:before{content:"›";color:#f5222d;font-size:28px;line-height:1}.footer-link-list a:hover,.footer-social a:hover{color:#ff3038}
+.footer-social-list{display:grid;gap:0}.footer-social-list a{display:flex;align-items:center;gap:14px;color:#f5f5f5;text-decoration:none;padding:11px 0;border-bottom:1px solid #303030}.social-bubble{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:white;font-size:22px;font-weight:700;flex:0 0 44px}.social-bubble.ig{background:linear-gradient(35deg,#ffb13b,#e1306c,#833ab4)}.social-bubble.tt{background:#080808;border:1px solid #ddd;text-shadow:2px 1px #fe2c55,-2px -1px #25f4ee}.social-bubble.wa{background:#25c866}.social-bubble.fb{background:#1877f2}.social-bubble.yt{background:#ed1c24}.footer-social-list strong{display:block;font-size:16px}.footer-social-list small{display:block;color:#ddd;font-size:14px;margin-top:2px}
+.footer-bottom{max-width:1500px;margin:0 auto;border-top:1px solid #f5222d;text-align:center;padding-top:20px;font-size:16px;color:#eee}.footer-tagline{margin-top:12px}.footer-tagline span{color:#f5222d;font-weight:900;letter-spacing:3px;margin:0 12px}
+@media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.site-footer{padding:38px 5% 24px}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr;gap:26px}.footer-brand .footer-logo{width:245px}.footer-col h3{margin-bottom:15px}.footer-link-list a{padding:11px 0}.site-footer{padding:32px 6% 22px}}
+
+
+/* Header Toko disamakan dengan header halaman lainnya */
+.site-header{height:202px;position:relative;display:flex;align-items:center;justify-content:space-between;padding:18px 2.2%;overflow:hidden;background:#080808}
+.site-header:before{content:"";position:absolute;inset:0;background:url("Header/RX-78-2%20Mecha%20in%20Crimson%20Techspace.png") center 43%/cover no-repeat;opacity:.96}
+.site-header:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 25%,rgba(0,0,0,.08) 68%,rgba(0,0,0,.18) 100%)}
+.site-header .brand{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:250px}
+.site-header .header-logo{width:66px;height:66px;object-fit:contain;display:block}
+.site-header .brand-name{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.7px;color:#fff}
+.site-header .nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:30px;flex-wrap:wrap}
+.site-header .nav a{font-size:14px;font-weight:700;text-transform:uppercase;white-space:nowrap;transition:color .2s}
+.site-header .nav a:hover,.site-header .nav a.active{color:var(--red)}
+@media(max-width:760px){.site-header{height:auto;min-height:190px;align-items:flex-start;gap:12px;flex-direction:column;padding:15px 4%}.site-header .brand{min-width:0}.site-header .header-logo{width:52px;height:52px}.site-header .brand-name{font-size:25px}.site-header .nav{justify-content:flex-start;gap:16px}}
+@media(max-width:560px){.site-header .nav{gap:12px}.site-header .nav a{font-size:11px}}
+
+/* === Keranjang belanja === */
+.buy{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.buy .btn{border:0;cursor:pointer;font-family:inherit;font-weight:700;min-width:140px}
+.qty{display:inline-flex;align-items:stretch;border:1px solid #3a3b42;background:#14151a}
+.qty button{width:36px;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;font-family:inherit}
+.qty button:hover{background:#25262d}
+.qty input{width:48px;border:0;border-left:1px solid #3a3b42;border-right:1px solid #3a3b42;background:transparent;color:#fff;text-align:center;font-size:15px;font-family:inherit;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cart-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:700 14px Arial,Helvetica,sans-serif;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .2s}
+.cart-btn:hover{background:#ff4549}
+.cart-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#fff;color:#c4161b;font-size:12px;font-weight:800}
+.cart-fab{position:fixed;right:18px;bottom:18px;z-index:900;width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.55)}
+.cart-fab .cart-badge{position:absolute;top:-4px;right:-4px;border:2px solid var(--bg)}
+.cart-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.65);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;z-index:1001;width:min(440px,100%);display:flex;flex-direction:column;background:#0f1015;border-left:1px solid #2a2b32;transform:translateX(100%);visibility:hidden;transition:transform .28s,visibility .28s}
+.cart-drawer.open{transform:none;visibility:visible}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #2a2b32}
+.cart-head h2{margin:0;font-size:20px}
+.cart-close{background:transparent;border:0;color:#fff;font-size:32px;line-height:1;cursor:pointer;padding:0 6px}
+.cart-body{flex:1;overflow-y:auto;padding:6px 18px}
+.cart-empty{color:var(--muted);text-align:center;padding:50px 10px}
+.cart-list{list-style:none;margin:0;padding:0}
+.cart-item{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #23242b}
+.cart-item img{width:72px;height:60px;object-fit:contain;background:#f3f3f3}
+.ci-name{font-weight:700;font-size:15px;line-height:1.3}
+.ci-series{color:#9d9da3;font-size:12px;margin-top:2px}
+.ci-price{color:var(--muted);font-size:13px;margin-top:4px}
+.ci-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.ci-row .qty button{width:30px;font-size:17px}.ci-row .qty input{width:42px;font-size:14px;padding:5px 0}
+.ci-sub{font-weight:800}
+.ci-remove{background:transparent;border:0;color:#ff6b6e;font-size:12px;cursor:pointer;padding:4px 0;text-decoration:underline;font-family:inherit}
+.cart-foot{padding:14px 18px 18px;border-top:1px solid #2a2b32;background:#0b0c10}
+.cart-sum{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:4px}
+.cart-sum.total{color:#fff;font-size:20px;font-weight:800;margin-bottom:12px}
+.cart-foot label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+.cart-foot input[type=text],.cart-foot textarea{display:block;width:100%;margin-top:5px;padding:10px;background:#14151a;color:#fff;border:1px solid #3a3b42;font:inherit;font-size:14px}
+.cart-foot textarea{min-height:64px;resize:vertical}
+.cart-error{color:#ff6b6e;font-size:13px;min-height:18px;margin:8px 0 0}
+.wa-send{display:block;width:100%;margin-top:6px;padding:13px;border:0;background:#20c96b;color:#fff;font:800 15px Arial,Helvetica,sans-serif;cursor:pointer}
+.wa-send:hover{background:#25dd78}.wa-send:disabled{background:#2a3b32;color:#7d8c83;cursor:not-allowed}
+.cart-clear{display:block;margin:12px auto 0;background:transparent;border:0;color:#9d9da3;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.cart-hint{color:#8d8d93;font-size:12px;margin:10px 0 0;line-height:1.45}
+.cart-toast{position:fixed;left:50%;bottom:24px;z-index:1200;transform:translate(-50%,30px);background:#1c1d24;color:#fff;border:1px solid #3a3b42;border-left:4px solid #20c96b;padding:11px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90%}
+.cart-toast.show{opacity:1;transform:translate(-50%,0)}
+body.cart-lock{overflow:hidden}
+@media(max-width:560px){.buy .btn{flex:1;min-width:0}.cart-btn{padding:8px 14px;font-size:11px}}
+
+/* === Kategori produk === */
+.product[data-cat="paint"] .product-img,.product[data-cat="tools"] .product-img{background:#fff}
+.cat-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.cat-tabs button{border:1px solid #3a3b44;background:#14151b;color:#fff;padding:13px 24px;border-radius:4px;font-size:15px;font-weight:800;letter-spacing:.2px;cursor:pointer;font-family:inherit;transition:background .2s,border-color .2s}
+.cat-tabs button:hover{border-color:var(--red)}
+.cat-tabs button.active{background:var(--red);border-color:var(--red)}
+.filters[hidden]{display:none}
+.filters button[hidden]{display:none}
+.no-result{display:none;text-align:center;color:var(--muted);padding:60px 10px;font-size:16px}
+.no-result.show{display:block}
+@media(max-width:560px){.cat-tabs button{padding:11px 15px;font-size:13px}}
+
+/* HEADER GLOBAL FIX: use the supplied high-resolution header image and consistent dimensions */
+.site-header{height:202px!important;min-height:202px!important;max-height:202px!important;background-color:#080808!important}
+.site-header:before{background-image:url("Header/RX-78-2%20Mecha%20in%20Crimson%20Techspace.png")!important;background-position:center 43%!important;background-size:cover!important;background-repeat:no-repeat!important}
+@media(max-width:900px){.site-header{height:190px!important;min-height:190px!important;max-height:190px!important}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html" aria-label="RayziooSTORE - Beranda"><img class="header-logo" src="Toko/Logo/logo utama.png" alt="Logo RayziooSTORE"><span class="brand-name">RayziooSTORE</span></a><nav class="nav" aria-label="Navigasi utama"><a href="index.html">Home</a><a href="menu.html">Menu</a><a class="active" href="toko.html">Toko</a><a href="jasa.html">Jasa</a><a href="blog.html">Blog</a><a href="kontak.html">Kontak Kami</a><a href="portofolio.html">Portofolio</a><button type="button" class="cart-btn" id="cartOpen" aria-label="Buka keranjang belanja">&#128722; Keranjang <span class="cart-badge" data-cart-count>0</span></button></nav></header>
+<main>
+<section class="wrap hero-banner" id="menu" aria-label="Toko RayziooSTORE">
+<img class="hero-banner-image" src="Toko/Banner/banner-toko-wide.png" alt="Koleksi Gunpla RayziooSTORE dengan Gundam RX-78-2">
+<div class="hero-banner-copy">
+<h1>TOKO</h1>
+<h2>RAYZIOOSTORE</h2>
+<p>Menyediakan berbagai kebutuhan Gunpla mulai dari model kit, tools, cat, decal, hingga aksesoris dengan kualitas terjamin.</p>
+</div>
+</section>
+<section class="wrap trust" aria-label="Keunggulan RayziooSTORE">
+<div class="trust-card"><img src="Toko/Badge/produk100-300x300.png" alt="Produk 100 persen original"><div><strong>Produk 100% Original</strong></div></div>
+<div class="trust-card"><img src="Toko/Badge/kualitas-300x300.png" alt="Kualitas terjamin"><div><strong>Kualitas Terjamin</strong></div></div>
+<div class="trust-card"><img src="Toko/Badge/packing-300x300.png" alt="Packing aman dan cepat"><div><strong>Packing Aman &amp; Cepat</strong></div></div>
+</section>
+<section class="wrap collection" id="toko">
+<div class="eyebrow">Our Collection</div><h2 id="collTitle">Semua Produk</h2><p class="sub" id="collSub">Pilih kategori dan grade favoritmu untuk melihat koleksi yang tersedia.</p>
+<div class="cat-tabs" id="catTabs" role="tablist" aria-label="Kategori produk"><button type="button" class="active" data-cat="all">Semua Produk</button><button type="button" data-cat="gunpla">Gunpla</button><button type="button" data-cat="paint">Paint &amp; Finishing</button><button type="button" data-cat="decal">Decal &amp; Sticker</button><button type="button" data-cat="tools">Tools &amp; Material</button></div>
+<div class="filters" id="gradeFilters" aria-label="Filter grade"><button type="button" class="active" data-filter="all" data-cats="all gunpla decal">Semua</button><button type="button" data-filter="HG" data-cats="all gunpla">HG</button><button type="button" data-filter="RG" data-cats="all gunpla decal">RG</button><button type="button" data-filter="MG" data-cats="all gunpla decal">MG / MGSD / MGEX</button><button type="button" data-filter="PG" data-cats="all gunpla decal">PG</button><button type="button" data-filter="SD" data-cats="all gunpla">SD / SDCS</button></div>
+<div class="products" id="productGrid">
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/schwarzette.jpg" alt="Gundam Schwarzette"></div><div class="product-info"><p class="product-series">HG / High Grade</p><p class="product-name">Gundam Schwarzette</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 280.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/xi-gundam.jpg" alt="Xi Gundam"></div><div class="product-info"><p class="product-series">HGUC / High Grade Universal Century</p><p class="product-name">Xi Gundam</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 1.450.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/HG_1-144_Rising_Freedom_Gundam_glacierhobbies_09.jpg" alt="Rising Freedom Gundam"></div><div class="product-info"><p class="product-series">HG / High Grade</p><p class="product-name">Rising Freedom Gundam</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 450.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/gundam-aerial-rebuild.jpg" alt="Gundam Aerial Rebuild"></div><div class="product-info"><p class="product-series">HG / High Grade</p><p class="product-name">Gundam Aerial Rebuild</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 320.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/gquuuuuux.jpg" alt="GQuuuuuuX"></div><div class="product-info"><p class="product-series">HG / High Grade</p><p class="product-name">GQuuuuuuX</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 420.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/gfred.jpg" alt="GFreD"></div><div class="product-info"><p class="product-series">HG / High Grade</p><p class="product-name">GFreD</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 480.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/moon-gundam.jpg" alt="Moon Gundam"></div><div class="product-info"><p class="product-series">HGUC / High Grade Universal Century</p><p class="product-name">Moon Gundam</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 520.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/hg-mighty-strike-freedom.jpg" alt="Mighty Strike Freedom Gundam" loading="lazy"></div><div class="product-info"><p class="product-series">HG / High Grade</p><p class="product-name">Mighty Strike Freedom Gundam</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 475.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/hg-destiny-spec2-zeus.jpg" alt="Destiny Gundam Spec II &amp; Zeus Silhouette" loading="lazy"></div><div class="product-info"><p class="product-series">HG / High Grade</p><p class="product-name">Destiny Gundam Spec II &amp; Zeus Silhouette</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 1.399.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/hguc-xi-gundam-circe.jpg" alt="Xi Gundam [Circe’s Witch Ver.]" loading="lazy"></div><div class="product-info"><p class="product-series">HGUC / High Grade Universal Century</p><p class="product-name">Xi Gundam [Circe’s Witch Ver.]</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 1.399.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="HG"><div class="product-img"><img src="Toko/Produk/hguc-alyzeus.jpg" alt="Alyzeus" loading="lazy"></div><div class="product-info"><p class="product-series">HGUC / High Grade Universal Century</p><p class="product-name">Alyzeus</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 2.399.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="MG"><div class="product-img"><img src="Toko/Produk/seven-sword.jpg" alt="Gundam 00 Seven Sword G"></div><div class="product-info"><p class="product-series">MG / Master Grade</p><p class="product-name">Gundam 00 Seven Sword/G</p><p class="product-scale">Skala 1/100</p><div class="product-price">Rp 1.398.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="MG"><div class="product-img"><img src="Toko/Produk/strike-freedom.jpg" alt="MGEX Strike Freedom Gundam"></div><div class="product-info"><p class="product-series">MGEX / Master Grade Extreme</p><p class="product-name">Strike Freedom Gundam</p><p class="product-scale">Skala 1/100</p><div class="product-price">Rp 2.945.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="MG"><div class="product-img"><img src="Toko/Produk/wing-zero-ver-ka.jpg" alt="Wing Gundam Zero EW Ver Ka"></div><div class="product-info"><p class="product-series">MG Ver.Ka / Master Grade</p><p class="product-name">Wing Gundam Zero EW Ver.Ka</p><p class="product-scale">Skala 1/100</p><div class="product-price">Rp 1.199.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="MG"><div class="product-img"><img src="Toko/Produk/mg-barbatos.jpg" alt="Gundam Barbatos"></div><div class="product-info"><p class="product-series">MG / Master Grade</p><p class="product-name">Gundam Barbatos</p><p class="product-scale">Skala 1/100</p><div class="product-price">Rp 750.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="MG"><div class="product-img"><img src="Toko/Produk/mgsd-destiny.jpg" alt="MGSD Destiny Gundam"></div><div class="product-info"><p class="product-series">MGSD / Master Grade SD</p><p class="product-name">Destiny Gundam</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 832.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="MG"><div class="product-img"><img src="Toko/Produk/mgsd-aerial.jpg" alt="MGSD Gundam Aerial"></div><div class="product-info"><p class="product-series">MGSD / Master Grade SD</p><p class="product-name">Gundam Aerial</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 734.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="MG"><div class="product-img"><img src="Toko/Produk/mgsd-freedom.jpg" alt="Freedom Gundam"></div><div class="product-info"><p class="product-series">MGSD / Master Grade SD</p><p class="product-name">Freedom Gundam</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 745.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="PG"><div class="product-img"><img src="Toko/Produk/pg-exia.jpg" alt="PG Gundam Exia"></div><div class="product-info"><p class="product-series">PG / Perfect Grade</p><p class="product-name">Gundam Exia</p><p class="product-scale">Skala 1/60</p><div class="product-price">Rp 2.700.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="PG"><div class="product-img"><img src="Toko/Produk/pg-nu.jpg" alt="PG Unleashed Nu Gundam"></div><div class="product-info"><p class="product-series">PG UNLEASHED / Perfect Grade</p><p class="product-name">Nu Gundam</p><p class="product-scale">Skala 1/60</p><div class="product-price">Rp 10.000.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="PG"><div class="product-img"><img src="Toko/Produk/pg-unicorn.jpg" alt="Unicorn Gundam"></div><div class="product-info"><p class="product-series">PG / Perfect Grade</p><p class="product-name">Unicorn Gundam</p><p class="product-scale">Skala 1/60</p><div class="product-price">Rp 3.350.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="PG"><div class="product-img"><img src="Toko/Produk/pg-unicorn-phenex.jpg" alt="Unicorn Gundam 03 Phenex"></div><div class="product-info"><p class="product-series">PG / Perfect Grade</p><p class="product-name">Unicorn Gundam 03 Phenex</p><p class="product-scale">Skala 1/60</p><div class="product-price">Rp 12.500.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="RG"><div class="product-img"><img src="Toko/Produk/rg-rx78.jpg" alt="RX 78 2 Gundam Ver 2.0"></div><div class="product-info"><p class="product-series">RG / Real Grade</p><p class="product-name">RX-78-2 Gundam Ver.2.0</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 699.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="RG"><div class="product-img"><img src="Toko/Produk/rg-zeta.jpg" alt="Zeta Gundam"></div><div class="product-info"><p class="product-series">RG / Real Grade</p><p class="product-name">Zeta Gundam</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 641.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="RG"><div class="product-img"><img src="Toko/Produk/rg-exia.jpg" alt="Gundam Exia"></div><div class="product-info"><p class="product-series">RG / Real Grade</p><p class="product-name">Gundam Exia</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 699.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="RG"><div class="product-img"><img src="Toko/Produk/rg-full-armor-unicorn.jpg" alt="Full Armor Unicorn Gundam"></div><div class="product-info"><p class="product-series">RG / Real Grade</p><p class="product-name">Full Armor Unicorn Gundam</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 1.050.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="RG"><div class="product-img"><img src="Toko/Produk/rg-00-raiser.jpg" alt="00 Raiser"></div><div class="product-info"><p class="product-series">RG / Real Grade</p><p class="product-name">00 Raiser</p><p class="product-scale">Skala 1/144</p><div class="product-price">Rp 950.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sd-ex-rising-freedom.jpg" alt="Rising Freedom Gundam" loading="lazy"></div><div class="product-info"><p class="product-series">SD / SD Gundam EX-Standard</p><p class="product-name">Rising Freedom Gundam</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 135.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sd-ex-destiny.jpg" alt="Destiny Gundam" loading="lazy"></div><div class="product-info"><p class="product-series">SD / SD Gundam EX-Standard</p><p class="product-name">Destiny Gundam</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 115.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sd-ex-strike-freedom.jpg" alt="Strike Freedom Gundam" loading="lazy"></div><div class="product-info"><p class="product-series">SD / SD Gundam EX-Standard</p><p class="product-name">Strike Freedom Gundam</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 125.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sd-ex-gundam-aerial.jpg" alt="Gundam Aerial" loading="lazy"></div><div class="product-info"><p class="product-series">SD / SD Gundam EX-Standard</p><p class="product-name">Gundam Aerial</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 115.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sd-ex-sazabi.jpg" alt="Sazabi" loading="lazy"></div><div class="product-info"><p class="product-series">SD / SD Gundam EX-Standard</p><p class="product-name">Sazabi</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 125.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sd-ex-sinanju.jpg" alt="Sinanju" loading="lazy"></div><div class="product-info"><p class="product-series">SD / SD Gundam EX-Standard</p><p class="product-name">Sinanju</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 125.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sdcs-mighty-strike-freedom.jpg" alt="Mighty Strike Freedom Gundam" loading="lazy"></div><div class="product-info"><p class="product-series">SDCS / SD Gundam Cross Silhouette</p><p class="product-name">Mighty Strike Freedom Gundam</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 340.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sdcs-wing-zero-ew.jpg" alt="Wing Gundam Zero EW" loading="lazy"></div><div class="product-info"><p class="product-series">SDCS / SD Gundam Cross Silhouette</p><p class="product-name">Wing Gundam Zero EW</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 245.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sdcs-zeta.jpg" alt="Zeta Gundam" loading="lazy"></div><div class="product-info"><p class="product-series">SDCS / SD Gundam Cross Silhouette</p><p class="product-name">Zeta Gundam</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 225.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sdcs-tornado.jpg" alt="Tornado Gundam" loading="lazy"></div><div class="product-info"><p class="product-series">SDCS / SD Gundam Cross Silhouette</p><p class="product-name">Tornado Gundam</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 325.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sdcs-crossbone-x1.jpg" alt="Crossbone Gundam X1" loading="lazy"></div><div class="product-info"><p class="product-series">SDCS / SD Gundam Cross Silhouette</p><p class="product-name">Crossbone Gundam X1</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 225.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sdcs-rx78-frame-set.jpg" alt="RX-78-2 Gundam &amp; Cross Silhouette Frame Set" loading="lazy"></div><div class="product-info"><p class="product-series">SDCS / SD Gundam Cross Silhouette</p><p class="product-name">RX-78-2 Gundam &amp; Cross Silhouette Frame Set</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 285.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="gunpla" data-grade="SD"><div class="product-img"><img src="Toko/Produk/sdcs-rx78-zaku2.jpg" alt="RX-78-2 Gundam &amp; MS-06S Zaku II" loading="lazy"></div><div class="product-info"><p class="product-series">SDCS / SD Gundam Cross Silhouette</p><p class="product-name">RX-78-2 Gundam &amp; MS-06S Zaku II</p><p class="product-scale">Non-skala</p><div class="product-price">Rp 450.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n1-white.jpg" alt="Acrysion N-1 White (Gloss)" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-1 White (Gloss)</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 35.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n8-silver.jpg" alt="Acrysion N-8 Silver (Metallic)" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-8 Silver (Metallic)</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 38.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n33-red-rust.jpg" alt="Acrysion N-33 Red Rust (Gloss)" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-33 Red Rust (Gloss)</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 35.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n38-steel-red.jpg" alt="Acrysion N-38 Steel Red (Metallic)" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-38 Steel Red (Metallic)</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 38.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n45-light-blue.jpg" alt="Acrysion N-45 Light Blue (Gloss)" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-45 Light Blue (Gloss)</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 35.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n88-metallic-blue.jpg" alt="Acrysion N-88 Metallic Blue" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-88 Metallic Blue</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 38.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n91-clear-yellow.jpg" alt="Acrysion N-91 Clear Yellow (Gloss)" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-91 Clear Yellow (Gloss)</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 39.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n93-clear-blue.jpg" alt="Acrysion N-93 Clear Blue (Gloss)" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-93 Clear Blue (Gloss)</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 39.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n97-fluorescent-yellow.jpg" alt="Acrysion N-97 Fluorescent Yellow (Gloss)" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-97 Fluorescent Yellow (Gloss)</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 39.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="paint" data-grade=""><div class="product-img"><img src="Toko/Produk/cat-n99-fluorescent-pink.jpg" alt="Acrysion N-99 Fluorescent Pink (Gloss)" loading="lazy"></div><div class="product-info"><p class="product-series">CAT / Mr. Hobby Acrysion</p><p class="product-name">Acrysion N-99 Fluorescent Pink (Gloss)</p><p class="product-scale">Isi 10 ml (water based)</p><div class="product-price">Rp 39.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="MG"><div class="product-img"><img src="Toko/Produk/decal-mg-astray-red-frame-kai.jpg" alt="Water Slide Decal Gundam Astray Red Frame Kai" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / MG 1/100</p><p class="product-name">Water Slide Decal Gundam Astray Red Frame Kai</p><p class="product-scale">Untuk kit MG 1/100</p><div class="product-price">Rp 85.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="MG"><div class="product-img"><img src="Toko/Produk/decal-mg-barbatos.jpg" alt="Water Slide Decal Gundam Barbatos" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / MG 1/100</p><p class="product-name">Water Slide Decal Gundam Barbatos</p><p class="product-scale">Untuk kit MG 1/100</p><div class="product-price">Rp 85.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="MG"><div class="product-img"><img src="Toko/Produk/decal-mg-kyrios.jpg" alt="Water Slide Decal Gundam Kyrios" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / MG 1/100</p><p class="product-name">Water Slide Decal Gundam Kyrios</p><p class="product-scale">Untuk kit MG 1/100</p><div class="product-price">Rp 85.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="MG"><div class="product-img"><img src="Toko/Produk/decal-mg-wing-zero-ver-ka.jpg" alt="Water Slide Decal Wing Gundam Zero EW Ver.Ka" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / MG 1/100</p><p class="product-name">Water Slide Decal Wing Gundam Zero EW Ver.Ka</p><p class="product-scale">Untuk kit MG 1/100</p><div class="product-price">Rp 85.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="PG"><div class="product-img"><img src="Toko/Produk/decal-pg-rx78.jpg" alt="Water Slide Decal RX-78-2 Gundam 2.0" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / PG 1/60</p><p class="product-name">Water Slide Decal RX-78-2 Gundam 2.0</p><p class="product-scale">Untuk kit PG 1/60</p><div class="product-price">Rp 95.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="PG"><div class="product-img"><img src="Toko/Produk/decal-pg-exia.jpg" alt="Water Slide Decal Gundam Exia" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / PG 1/60</p><p class="product-name">Water Slide Decal Gundam Exia</p><p class="product-scale">Untuk kit PG 1/60</p><div class="product-price">Rp 95.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="RG"><div class="product-img"><img src="Toko/Produk/decal-rg-00-qant.jpg" alt="Water Slide Decal 00 Qan[T]" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / RG 1/144</p><p class="product-name">Water Slide Decal 00 Qan[T]</p><p class="product-scale">Untuk kit RG 1/144</p><div class="product-price">Rp 75.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="RG"><div class="product-img"><img src="Toko/Produk/decal-rg-00-raiser.jpg" alt="Water Slide Decal 00 Raiser" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / RG 1/144</p><p class="product-name">Water Slide Decal 00 Raiser</p><p class="product-scale">Untuk kit RG 1/144</p><div class="product-price">Rp 75.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="RG"><div class="product-img"><img src="Toko/Produk/decal-rg-rx78.jpg" alt="Water Slide Decal RX-78-2 Gundam" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / RG 1/144</p><p class="product-name">Water Slide Decal RX-78-2 Gundam</p><p class="product-scale">Untuk kit RG 1/144</p><div class="product-price">Rp 75.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="decal" data-grade="RG"><div class="product-img"><img src="Toko/Produk/decal-rg-zeta.jpg" alt="Water Slide Decal Zeta Gundam" loading="lazy"></div><div class="product-info"><p class="product-series">DECAL / RG 1/144</p><p class="product-name">Water Slide Decal Zeta Gundam</p><p class="product-scale">Untuk kit RG 1/144</p><div class="product-price">Rp 75.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="tools" data-grade=""><div class="product-img"><img src="Toko/Produk/tool-mineshima-set.jpg" alt="Mineshima Plastic Model Tool Set" loading="lazy"></div><div class="product-info"><p class="product-series">TOOLS / Perlengkapan Rakit</p><p class="product-name">Mineshima Plastic Model Tool Set</p><p class="product-scale">Isi 6: nipper, cutter, pinset, kikir, 2 obeng</p><div class="product-price">Rp 245.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+<article class="product" data-cat="tools" data-grade=""><div class="product-img"><img src="Toko/Produk/tool-caulking-kit-11pcs.jpg" alt="Gunpla Professional Caulking Tool Kit" loading="lazy"></div><div class="product-info"><p class="product-series">TOOLS / Finishing</p><p class="product-name">Gunpla Professional Caulking Tool Kit</p><p class="product-scale">Isi 11 pcs</p><div class="product-price">Rp 55.000,00</div><div class="buy"><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="qty-minus" aria-label="Kurangi jumlah">&minus;</button><input type="number" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Jumlah"><button type="button" class="qty-plus" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn add-to-cart">+ Keranjang</button></div></div></article>
+</div>
+<p class="no-result" id="noResult">Belum ada produk pada pilihan ini.</p>
+<p class="note">*Harga merupakan referensi dan dapat berubah mengikuti ketersediaan stok serta pembaruan dari supplier.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div class="footer-brand"><img class="footer-logo" src="Toko/Footer/logo footer.png" alt="Logo RayziooSTORE"><p>RayziooSTORE adalah toko Gunpla yang menyediakan model kit, perlengkapan merakit, serta jasa perakitan dan custom Gunpla.</p><p>Kami hadir untuk membantu para penggemar Gunpla, baik pemula maupun kolektor, menemukan produk dan layanan sesuai kebutuhan.</p><div class="footer-trust"><div class="trust-item"><span class="trust-icon">♢</span><div><strong>PRODUK 100% ORIGINAL</strong><small>Jaminan produk asli dan berkualitas.</small></div></div><div class="trust-item"><span class="trust-icon">✧</span><div><strong>KUALITAS TERJAMIN</strong><small>Kualitas terbaik untuk kepuasanmu.</small></div></div><div class="trust-item"><span class="trust-icon">▱</span><div><strong>PACKING AMAN &amp; CEPAT</strong><small>Pesanan dikemas aman dan dikirim cepat.</small></div></div></div></div>
+<div class="footer-col"><h3>More Links</h3><ul class="footer-link-list"><li><a href="index.html">Beranda</a></li><li><a href="home.html">Tentang Kami</a></li><li><a href="toko.html">Toko</a></li><li><a href="jasa.html">Jasa</a></li><li><a href="blog.html">Blog</a></li><li><a href="kontak.html">Kontak</a></li></ul></div>
+<div class="footer-col"><h3>Resources</h3><ul class="footer-link-list"><li><a href="panduan-belanja.html">Panduan Belanja</a></li><li><a href="panduan-grade-gunpla.html">Panduan Grade Gunpla</a></li><li><a href="faq.html">FAQ</a></li><li><a href="kebijakan-pengiriman.html">Kebijakan Pengiriman</a></li><li><a href="kebijakan-pengembalian.html">Kebijakan Pengembalian</a></li><li><a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a></li></ul></div>
+<div class="footer-col"><h3>Social Media</h3><p class="footer-social-intro">Ikuti kami di media sosial untuk info terbaru, promo menarik, dan konten seputar Gunpla!</p><div class="footer-social-list">
+<a href="instagram.html" aria-label="Instagram"><span class="social-bubble ig">◎</span><span><strong>Instagram</strong><small>@rayzioostore</small></span></a>
+<a href="tiktok.html" aria-label="TikTok"><span class="social-bubble tt">♪</span><span><strong>TikTok</strong><small>@rayzioostore</small></span></a>
+<a href="https://wa.me/6283836731024" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="social-bubble wa">◔</span><span><strong>WhatsApp</strong><small>Hubungi kami</small></span></a>
+<a href="facebook.html" aria-label="Facebook"><span class="social-bubble fb">f</span><span><strong>Facebook</strong><small>RayziooSTORE</small></span></a>
+<a href="youtube.html" aria-label="YouTube"><span class="social-bubble yt">▶</span><span><strong>YouTube</strong><small>RayziooSTORE</small></span></a></div></div></div>
+<div class="footer-bottom">© 2026 RayziooSTORE. All Rights Reserved.<div class="footer-tagline"><span>///</span> Rakit. Custom. Pamerkan. <span>///</span></div></div></footer>
+<button type="button" class="cart-fab" id="cartFab" aria-label="Buka keranjang belanja">&#128722;<span class="cart-badge" data-cart-count>0</span></button>
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+<div class="cart-head"><h2 id="cartTitle">Keranjang Belanja</h2><button type="button" class="cart-close" id="cartClose" aria-label="Tutup keranjang">&times;</button></div>
+<div class="cart-body"><p class="cart-empty" id="cartEmpty">Keranjang masih kosong.<br>Pilih produk lalu tekan &ldquo;+ Keranjang&rdquo;.</p><ul class="cart-list" id="cartList"></ul></div>
+<div class="cart-foot" id="cartFoot">
+<div class="cart-sum"><span>Total item</span><strong id="cartItems">0</strong></div>
+<div class="cart-sum total"><span>Total</span><strong id="cartTotal">Rp 0</strong></div>
+<label for="custName">Nama pemesan *</label><input type="text" id="custName" maxlength="60" autocomplete="name" placeholder="Nama lengkap">
+<label for="custNote">Alamat pengiriman / catatan</label><textarea id="custNote" maxlength="400" placeholder="Alamat lengkap, kota, atau catatan lain (opsional)"></textarea>
+<p class="cart-error" id="cartError" role="alert"></p>
+<button type="button" class="wa-send" id="cartSend">Kirim Pesanan via WhatsApp</button>
+<p class="cart-hint">Nota akan terbuka di WhatsApp ke RayziooSTORE. Tekan tombol kirim di WhatsApp untuk menyelesaikan pesanan. Ongkir dan ketersediaan stok dikonfirmasi oleh penjual.</p>
+<button type="button" class="cart-clear" id="cartClear">Kosongkan keranjang</button>
+</div></aside>
+<div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+ var TITLES={
+  all:['Semua Produk','Pilih kategori dan grade favoritmu untuk melihat koleksi yang tersedia.'],
+  gunpla:['Pilihan Gunpla','Pilih grade favoritmu untuk melihat koleksi yang tersedia.'],
+  paint:['Paint & Finishing','Cat model kit untuk memberi warna dan sentuhan akhir pada Gunpla.'],
+  decal:['Decal & Sticker','Water slide decal untuk menambah detail dan karakter pada model kit.'],
+  tools:['Tools & Material','Alat dan material yang membantu proses perakitan lebih rapi.']
+ };
+ var ALIAS={semua:'all'};
+ var cat='all', grade='all';
+ var tabs=document.querySelectorAll('#catTabs button');
+ var gbtns=document.querySelectorAll('#gradeFilters button');
+ var gwrap=document.getElementById('gradeFilters');
+ var cards=document.querySelectorAll('.product');
+ function apply(){
+  // tombol grade yang relevan dengan kategori aktif
+  var anyGrade=false;
+  gbtns.forEach(function(b){
+   var ok=b.dataset.cats.split(' ').indexOf(cat)>-1;
+   b.hidden=!ok; if(ok)anyGrade=true;
+   b.classList.toggle('active',b.dataset.filter===grade);
+  });
+  gwrap.hidden=!anyGrade;
+  tabs.forEach(function(t){
+   var on=t.dataset.cat===cat; t.classList.toggle('active',on); t.setAttribute('aria-selected',on?'true':'false');
+  });
+  var n=0;
+  cards.forEach(function(c){
+   var show=(cat==='all'||c.dataset.cat===cat)&&(grade==='all'||!anyGrade||c.dataset.grade===grade);
+   c.style.display=show?'':'none'; if(show)n++;
+  });
+  document.getElementById('collTitle').textContent=TITLES[cat][0];
+  document.getElementById('collSub').textContent=TITLES[cat][1];
+  document.getElementById('noResult').classList.toggle('show',n===0);
+ }
+ function setCat(c,fromUser){
+  cat=TITLES[c]?c:'all'; grade='all'; apply();
+  if(fromUser){try{history.replaceState(null,'', cat==='all'?location.pathname+location.search:'#'+cat)}catch(e){}}
+ }
+ tabs.forEach(function(t){t.addEventListener('click',function(){setCat(t.dataset.cat,true)})});
+ gbtns.forEach(function(b){b.addEventListener('click',function(){grade=b.dataset.filter;apply()})});
+ function fromHash(scroll){
+  var k=decodeURIComponent(location.hash.replace('#','')).toLowerCase();
+  k=ALIAS[k]||k;
+  var mm=/^(gunpla|decal)-(hg|rg|mg|pg|sd)$/.exec(k);
+  if(mm){
+   setCat(mm[1],false); grade=mm[2].toUpperCase(); apply();
+   if(scroll){var s0=document.getElementById('toko'); if(s0) s0.scrollIntoView({behavior:'smooth',block:'start'});}
+   return;
+  }
+  if(TITLES[k]){
+   setCat(k,false);
+   if(scroll){var s=document.getElementById('toko'); if(s) s.scrollIntoView({behavior:'smooth',block:'start'});}
+  }
+ }
+ window.addEventListener('hashchange',function(){fromHash(true)});
+ apply(); fromHash(true);
+})();
+
+(function(){
+ var WA_NUMBER='6283836731024', KEY='rayzioostore_cart_v1', MAX=99;
+ var $=function(id){return document.getElementById(id)};
+ var catalog={}, cart=[], toastTimer=null, lastFocus=null;
+
+ function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+ function rp(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
+ function clampQty(v){v=parseInt(v,10);if(isNaN(v)||v<1)v=1;return v>MAX?MAX:v}
+ function parsePrice(t){var m=t.replace(/Rp|\s/g,'').split(',')[0].replace(/\./g,'');return parseInt(m,10)||0}
+
+ // Katalog dibaca dari kartu produk di halaman
+ document.querySelectorAll('.product').forEach(function(card){
+  var name=card.querySelector('.product-name').textContent.trim();
+  var id=slug(name+'-'+card.dataset.grade);
+  card.dataset.pid=id;
+  catalog[id]={id:id,name:name,
+   series:card.querySelector('.product-series').textContent.trim(),
+   scale:card.querySelector('.product-scale').textContent.trim(),
+   price:parsePrice(card.querySelector('.product-price').textContent),
+   img:card.querySelector('.product-img img').getAttribute('src')};
+ });
+
+ function load(){
+  try{
+   var d=JSON.parse(localStorage.getItem(KEY)||'[]');
+   if(Array.isArray(d)) d.forEach(function(it){
+    if(it&&catalog[it.id]) cart.push({id:it.id,qty:clampQty(it.qty)});
+   });
+  }catch(e){cart=[]}
+ }
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+ function find(id){for(var i=0;i<cart.length;i++)if(cart[i].id===id)return cart[i];return null}
+ function totals(){var q=0,t=0;cart.forEach(function(it){q+=it.qty;t+=it.qty*catalog[it.id].price});return{qty:q,total:t}}
+
+ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+
+ function render(){
+  var t=totals(), list=$('cartList');
+  document.querySelectorAll('[data-cart-count]').forEach(function(b){b.textContent=t.qty});
+  $('cartItems').textContent=t.qty+' pcs';
+  $('cartTotal').textContent=rp(t.total);
+  $('cartEmpty').style.display=cart.length?'none':'';
+  $('cartFoot').style.display=cart.length?'':'none';
+  list.textContent='';
+  cart.forEach(function(it){
+   var p=catalog[it.id], li=el('li','cart-item');
+   var img=el('img');img.src=p.img;img.alt=p.name;li.appendChild(img);
+   var info=el('div');
+   info.appendChild(el('div','ci-name',p.name));
+   info.appendChild(el('div','ci-series',p.series+' · '+p.scale));
+   info.appendChild(el('div','ci-price',rp(p.price)+' / pcs'));
+   var row=el('div','ci-row'), qty=el('div','qty');
+   var minus=el('button',null,'\u2212');minus.type='button';minus.setAttribute('aria-label','Kurangi '+p.name);
+   var inp=el('input');inp.type='number';inp.min=1;inp.max=MAX;inp.value=it.qty;inp.setAttribute('inputmode','numeric');inp.setAttribute('aria-label','Jumlah '+p.name);
+   var plus=el('button',null,'+');plus.type='button';plus.setAttribute('aria-label','Tambah '+p.name);
+   minus.onclick=function(){setQty(it.id,it.qty-1)};
+   plus.onclick=function(){setQty(it.id,it.qty+1)};
+   inp.onchange=function(){setQty(it.id,clampQty(inp.value))};
+   qty.appendChild(minus);qty.appendChild(inp);qty.appendChild(plus);
+   row.appendChild(qty);row.appendChild(el('span','ci-sub',rp(it.qty*p.price)));
+   info.appendChild(row);
+   var rm=el('button','ci-remove','Hapus');rm.type='button';rm.onclick=function(){removeItem(it.id)};
+   info.appendChild(rm);
+   li.appendChild(info);list.appendChild(li);
+  });
+ }
+ function setQty(id,q){
+  if(q<1){removeItem(id);return}
+  var it=find(id);if(!it)return;
+  it.qty=q>MAX?MAX:q;save();render();
+ }
+ function removeItem(id){cart=cart.filter(function(i){return i.id!==id});save();render()}
+ function add(id,q){
+  var it=find(id);
+  if(it){it.qty=Math.min(MAX,it.qty+q)}else{cart.push({id:id,qty:Math.min(MAX,q)})}
+  save();render();toast(q+' \u00d7 '+catalog[id].name+' masuk keranjang');
+ }
+ function toast(msg){
+  var t=$('cartToast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2200);
+ }
+
+ // Drawer
+ function openCart(){
+  lastFocus=document.activeElement;$('cartToast').classList.remove('show');
+  $('cartOverlay').classList.add('open');$('cartDrawer').classList.add('open');
+  $('cartDrawer').setAttribute('aria-hidden','false');document.body.classList.add('cart-lock');
+  $('cartError').textContent='';$('cartClose').focus();
+ }
+ function closeCart(){
+  $('cartOverlay').classList.remove('open');$('cartDrawer').classList.remove('open');
+  $('cartDrawer').setAttribute('aria-hidden','true');document.body.classList.remove('cart-lock');
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+ }
+ $('cartOpen').onclick=openCart;$('cartFab').onclick=openCart;
+ $('cartClose').onclick=closeCart;$('cartOverlay').onclick=closeCart;
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('cartDrawer').classList.contains('open'))closeCart()});
+ $('cartClear').onclick=function(){if(confirm('Kosongkan semua isi keranjang?')){cart=[];save();render()}};
+
+ // Kontrol di kartu produk
+ document.querySelectorAll('.product').forEach(function(card){
+  var inp=card.querySelector('.qty-input');
+  card.querySelector('.qty-minus').onclick=function(){inp.value=clampQty(clampQty(inp.value)-1)};
+  card.querySelector('.qty-plus').onclick=function(){inp.value=clampQty(clampQty(inp.value)+1)};
+  inp.onchange=function(){inp.value=clampQty(inp.value)};
+  card.querySelector('.add-to-cart').onclick=function(){
+   add(card.dataset.pid,clampQty(inp.value));inp.value=1;
+  };
+ });
+
+ // Nota -> WhatsApp
+ function pad(n){return String(n).padStart(2,'0')}
+ function buildNota(name,note){
+  var d=new Date(), t=totals();
+  var no='RZ-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes());
+  var tgl=d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+', '+pad(d.getHours())+'.'+pad(d.getMinutes())+' WIB';
+  var L=[];
+  L.push('*NOTA PESANAN - RayziooSTORE*');
+  L.push('No. Pesanan: '+no);
+  L.push('Tanggal: '+tgl);
+  L.push('');
+  L.push('Nama: '+name);
+  if(note)L.push('Alamat/Catatan: '+note);
+  L.push('');
+  L.push('*Daftar Pesanan*');
+  cart.forEach(function(it,i){
+   var p=catalog[it.id];
+   L.push((i+1)+'. '+p.name+' ('+p.series.split(' / ')[0]+')');
+   L.push('    '+it.qty+' x '+rp(p.price)+' = '+rp(it.qty*p.price));
+  });
+  L.push('');
+  L.push('Total item: '+t.qty+' pcs ('+cart.length+' jenis produk)');
+  L.push('*TOTAL: '+rp(t.total)+'*');
+  L.push('');
+  L.push('Belum termasuk ongkir. Mohon konfirmasi ketersediaan stok dan total akhir. Terima kasih!');
+  return L.join('\n');
+ }
+ $('cartSend').onclick=function(){
+  var name=$('custName').value.trim(), note=$('custNote').value.trim(), err=$('cartError');
+  if(!cart.length){err.textContent='Keranjang masih kosong.';return}
+  if(!name){err.textContent='Mohon isi nama pemesan terlebih dahulu.';$('custName').focus();return}
+  err.textContent='';
+  var url='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(buildNota(name,note));
+  var w=window.open(url,'_blank','noopener');
+  if(!w)window.location.href=url;
+ };
+
+ load();render();
+})();
+</script>
+</body></html>
