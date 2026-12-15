@@ -121,7 +121,7 @@ footer li:before{content:"›";color:#ff4b32;font-size:30px;line-height:0;vertic
 .ci-row .qty button{width:30px;font-size:17px}.ci-row .qty input{width:42px;font-size:14px;padding:5px 0}
 .ci-sub{font-weight:800}
 .ci-remove{background:transparent;border:0;color:#ff6b6e;font-size:12px;cursor:pointer;padding:4px 0;text-decoration:underline;font-family:inherit}
-.cart-foot{padding:14px 18px 18px;border-top:1px solid #2a2b32;background:#0b0c10}
+.cart-foot{max-height:70vh;overflow-y:auto;padding:14px 18px 18px;border-top:1px solid #2a2b32;background:#0b0c10}
 .cart-sum{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:4px}
 .cart-sum.total{color:#fff;font-size:20px;font-weight:800;margin-bottom:12px}
 .cart-foot label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
@@ -132,6 +132,16 @@ footer li:before{content:"›";color:#ff4b32;font-size:30px;line-height:0;vertic
 .wa-send:hover{background:#25dd78}.wa-send:disabled{background:#2a3b32;color:#7d8c83;cursor:not-allowed}
 .cart-clear{display:block;margin:12px auto 0;background:transparent;border:0;color:#9d9da3;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .cart-hint{color:#8d8d93;font-size:12px;margin:10px 0 0;line-height:1.45}
+.payment-section{margin-top:12px}
+.payment-section h3{margin:0 0 8px;color:#e7e7ea;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.payment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cart-foot .payment-option{position:relative;display:flex;align-items:center;gap:10px;min-width:0;min-height:62px;margin:0;padding:9px 12px;background:#fff;border:1px solid #e2e2e2;border-radius:4px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.payment-option:hover{border-color:#20c96b}
+.payment-option input{width:14px;height:14px;margin:0;flex:none;accent-color:#20c96b}
+.payment-option:has(input:checked){outline:2px solid #20c96b;border-color:#20c96b}
+.payment-option:focus-within{outline:2px solid #20c96b;outline-offset:1px}
+.pay-logo{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;overflow:hidden}
+.pay-logo img{display:block;width:100%;height:42px;object-fit:contain;object-position:center}
 .cart-toast{position:fixed;left:50%;bottom:24px;z-index:1200;transform:translate(-50%,30px);background:#1c1d24;color:#fff;border:1px solid #3a3b42;border-left:4px solid #20c96b;padding:11px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90%}
 .cart-toast.show{opacity:1;transform:translate(-50%,0)}
 body.cart-lock{overflow:hidden}
@@ -264,6 +274,23 @@ body.cart-lock{overflow:hidden}
 <div class="cart-sum total"><span>Total</span><strong id="cartTotal">Rp 0</strong></div>
 <label for="custName">Nama pemesan *</label><input type="text" id="custName" maxlength="60" autocomplete="name" placeholder="Nama lengkap">
 <label for="custNote">Alamat pengiriman / catatan</label><textarea id="custNote" maxlength="400" placeholder="Alamat lengkap, kota, atau catatan lain (opsional)"></textarea>
+<div class="payment-section">
+<h3>E-Wallet</h3>
+<div class="payment-grid">
+<label class="payment-option"><input type="radio" name="payment" value="GO-PAY"><span class="pay-logo"><img src="Toko/Metode%20Pembayaran/gopay-trim.png" alt="GoPay"></span></label>
+<label class="payment-option"><input type="radio" name="payment" value="ShopeePay"><span class="pay-logo"><img src="Toko/Metode%20Pembayaran/shopeepay-trim.png" alt="ShopeePay"></span></label>
+</div>
+<h3>Transfer Bank</h3>
+<div class="payment-grid">
+<label class="payment-option"><input type="radio" name="payment" value="Mandiri"><span class="pay-logo"><img src="Toko/Metode%20Pembayaran/mandiri-trim.png" alt="Bank Mandiri"></span></label>
+<label class="payment-option"><input type="radio" name="payment" value="BRI"><span class="pay-logo"><img src="Toko/Metode%20Pembayaran/bri-trim.png" alt="Bank BRI"></span></label>
+</div>
+<h3>Bank Digital</h3>
+<div class="payment-grid">
+<label class="payment-option"><input type="radio" name="payment" value="SeaBank"><span class="pay-logo"><img src="Toko/Metode%20Pembayaran/seabank-trim.png" alt="SeaBank"></span></label>
+<label class="payment-option"><input type="radio" name="payment" value="Jago"><span class="pay-logo"><img src="Toko/Metode%20Pembayaran/jago-trim.png" alt="Bank Jago"></span></label>
+</div>
+</div>
 <p class="cart-error" id="cartError" role="alert"></p>
 <button type="button" class="wa-send" id="cartSend">Kirim Pesanan via WhatsApp</button>
 <p class="cart-hint">Nota akan terbuka di WhatsApp ke RayziooSTORE. Tekan tombol kirim di WhatsApp untuk menyelesaikan pesanan. Ongkir dan ketersediaan stok dikonfirmasi oleh penjual.</p>
@@ -446,6 +473,8 @@ body.cart-lock{overflow:hidden}
   var d=new Date(), t=totals();
   var no='RZ-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes());
   var tgl=d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+', '+pad(d.getHours())+'.'+pad(d.getMinutes())+' WIB';
+  var payment=document.querySelector('input[name="payment"]:checked');
+  var paymentName=payment?payment.value:'';
   var L=[];
   L.push('*NOTA PESANAN - RayziooSTORE*');
   L.push('No. Pesanan: '+no);
@@ -453,6 +482,7 @@ body.cart-lock{overflow:hidden}
   L.push('');
   L.push('Nama: '+name);
   if(note)L.push('Alamat/Catatan: '+note);
+  if(paymentName)L.push('Metode pembayaran: '+paymentName);
   L.push('');
   L.push('*Daftar Pesanan*');
   cart.forEach(function(it,i){
@@ -471,6 +501,7 @@ body.cart-lock{overflow:hidden}
   var name=$('custName').value.trim(), note=$('custNote').value.trim(), err=$('cartError');
   if(!cart.length){err.textContent='Keranjang masih kosong.';return}
   if(!name){err.textContent='Mohon isi nama pemesan terlebih dahulu.';$('custName').focus();return}
+  if(!document.querySelector('input[name="payment"]:checked')){err.textContent='Mohon pilih metode pembayaran terlebih dahulu.';return}
   err.textContent='';
   var url='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(buildNota(name,note));
   var w=window.open(url,'_blank','noopener');

@@ -27,20 +27,19 @@ a{color:inherit;text-decoration:none}
 .hero p{font-size:16px;line-height:1.75;margin:0;font-weight:600;max-width:440px}
 .contact-section{padding:48px 7% 58px;background:#08090d}
 .contact-columns{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
-.comment-box h2{font-size:34px;margin:0 0 18px}
-.comment-box .logged-note{color:#aaa;font-size:14px;margin:0 0 20px}
-.comment-form label{display:block;font-size:14px;margin:0 0 8px}
-.comment-form input,.comment-form textarea{width:100%;padding:14px 15px;border:1px solid #555;border-radius:4px;background:#f3d6d9;color:#171717;font:15px Arial;margin:0 0 16px;outline:none}
-.comment-form input:focus,.comment-form textarea:focus{border-color:var(--red);box-shadow:0 0 0 2px #df292944}
-.comment-form textarea{min-height:150px;resize:vertical}
-.comment-form button{border:0;border-radius:4px;background:var(--red);color:white;padding:13px 24px;font-weight:700;font-size:15px;cursor:pointer}
-.comment-form button:hover{background:#b91f1f}
-.comment-list{margin-top:28px}
-.comment-list h3{font-size:20px;margin:0 0 14px}
-.comment-entry{padding:14px 16px;margin:0 0 12px;background:#17191f;border-left:3px solid var(--red);border-radius:3px}
-.comment-entry strong{display:block;margin-bottom:7px}
-.comment-entry p{margin:0;color:#ddd;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.comment-empty{color:#999;font-size:14px}
+.complaint-box h2{font-size:34px;margin:0 0 12px}
+.complaint-box .logged-note{color:#aaa;font-size:14px;line-height:1.6;margin:0 0 22px}
+.complaint-form label{display:block;font-size:14px;margin:0 0 8px;font-weight:700}
+.complaint-form input,.complaint-form select,.complaint-form textarea{width:100%;padding:13px 14px;border:1px solid #555;border-radius:4px;background:#f3d6d9;color:#171717;font:15px Arial;margin:0 0 16px;outline:none}
+.complaint-form input:focus,.complaint-form select:focus,.complaint-form textarea:focus{border-color:var(--red);box-shadow:0 0 0 2px #df292944}
+.complaint-form select{cursor:pointer}
+.complaint-form textarea{min-height:150px;resize:vertical}
+.complaint-form button{border:0;border-radius:4px;background:var(--red);color:white;padding:13px 24px;font-weight:700;font-size:15px;cursor:pointer}
+.complaint-form button:hover{background:#b91f1f}
+.complaint-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.complaint-form-grid>div{min-width:0}
+.complaint-form .form-note,.complaint-status{color:#aaa;font-size:13px;line-height:1.55;margin:0 0 14px}
+.complaint-status{min-height:20px;color:#8ee0a7}
 .section-title{font-size:34px;margin:0 0 28px;font-weight:800}
 .contact-list{display:flex;flex-direction:column;gap:20px;max-width:600px}
 .contact-item{display:flex;align-items:center;gap:25px;min-height:88px}
@@ -68,7 +67,7 @@ a{color:inherit;text-decoration:none}
 .social-icons span{width:42px;height:42px;border-radius:5px;background:#df2929;display:grid;place-items:center;font-weight:bold}
 .copyright{background:#030407;text-align:center;color:#aaa;padding:15px;font-size:12px}
 @media(max-width:850px){.contact-columns{grid-template-columns:1fr;gap:42px}.site-header{height:auto;min-height:150px;align-items:flex-start;gap:22px;flex-direction:column}.nav{justify-content:flex-start;gap:16px}.hero{min-height:330px}.location-hours{grid-template-columns:1fr}.hours{padding:32px 7%}.footer{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.brand{font-size:22px}.nav a{font-size:11px}.hero{min-height:360px;padding:35px 6%}.hero h1{font-size:31px}.hero p{font-size:14px}.contact-section{padding:38px 6%}.section-title{font-size:29px}.contact-icon{width:62px;height:62px;flex-basis:62px;font-size:24px}.contact-item{gap:16px}.contact-item h3{font-size:22px}.contact-item p{font-size:13px}.footer{grid-template-columns:1fr;gap:25px}.footer h3{font-size:22px}}
+@media(max-width:560px){.brand{font-size:22px}.nav a{font-size:11px}.hero{min-height:360px;padding:35px 6%}.hero h1{font-size:31px}.hero p{font-size:14px}.contact-section{padding:38px 6%}.section-title{font-size:29px}.contact-icon{width:62px;height:62px;flex-basis:62px;font-size:24px}.contact-item{gap:16px}.contact-item h3{font-size:22px}.contact-item p{font-size:13px}.complaint-form-grid{grid-template-columns:1fr;gap:0}.complaint-box h2{font-size:28px}.footer{grid-template-columns:1fr;gap:25px}.footer h3{font-size:22px}}
 
 /* === RayziooSTORE unified footer === */
 .site-footer{background:radial-gradient(ellipse at 18% 20%,#171717 0,#090909 58%,#050505 100%);color:#f5f5f5;padding:48px 3.4% 28px;margin-top:0;border-radius:12px 12px 0 0;font-family:inherit}
@@ -123,20 +122,43 @@ a{color:inherit;text-decoration:none}
       <span class="contact-icon">▤</span><span><h3>LIVE CHAT</h3><p>Chat langsung di Website</p></span>
     </a>
   </div>
-  <div class="comment-box">
-    <h2>Leave a Reply</h2>
-    <p class="logged-note">Tinggalkan komentar atau pertanyaan untuk RayziooSTORE.</p>
-    <form class="comment-form" id="commentForm">
-      <label for="commentName">Nama *</label>
-      <input id="commentName" name="name" type="text" placeholder="Masukkan nama kamu" required maxlength="60">
-      <label for="commentText">Add Comment *</label>
-      <textarea id="commentText" name="comment" placeholder="Tulis komentar kamu di sini..." required maxlength="1000"></textarea>
-      <button type="submit">Post Comment</button>
+  <div class="complaint-box">
+    <h2>Form Pengaduan Pelanggan</h2>
+    <p class="logged-note">Sampaikan kendala terkait pesanan atau layanan kami. Tim RayziooSTORE akan menindaklanjuti melalui WhatsApp.</p>
+    <form class="complaint-form" id="complaintForm">
+      <label for="complaintName">Nama lengkap *</label>
+      <input id="complaintName" name="name" type="text" placeholder="Masukkan nama lengkap" autocomplete="name" required maxlength="60">
+      <div class="complaint-form-grid">
+        <div>
+          <label for="complaintPhone">Nomor WhatsApp *</label>
+          <input id="complaintPhone" name="phone" type="tel" placeholder="Contoh: 081234567890" autocomplete="tel" inputmode="tel" pattern="[0-9+\- ]{8,20}" title="Masukkan nomor telepon yang valid." required maxlength="20">
+        </div>
+        <div>
+          <label for="complaintEmail">Email (opsional)</label>
+          <input id="complaintEmail" name="email" type="email" placeholder="nama@email.com" autocomplete="email" maxlength="120">
+        </div>
+        <div>
+          <label for="complaintType">Jenis pengaduan *</label>
+          <select id="complaintType" name="type" required>
+            <option value="" selected disabled>Pilih jenis pengaduan</option>
+            <option>Pesanan atau produk</option>
+            <option>Pembayaran</option>
+            <option>Pengiriman</option>
+            <option>Layanan / jasa</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div>
+          <label for="complaintOrder">Nomor pesanan (opsional)</label>
+          <input id="complaintOrder" name="order" type="text" placeholder="Contoh: RZ-260615-1234" maxlength="60">
+        </div>
+      </div>
+      <label for="complaintDetails">Ceritakan pengaduan Anda *</label>
+      <textarea id="complaintDetails" name="details" placeholder="Jelaskan kendala dan solusi yang Anda harapkan..." required maxlength="1500"></textarea>
+      <p class="form-note">Informasi ini akan dikirim ke WhatsApp RayziooSTORE untuk membantu kami menindaklanjuti pengaduan Anda.</p>
+      <button type="submit">Kirim Pengaduan via WhatsApp</button>
+      <p class="complaint-status" id="complaintStatus" role="status" aria-live="polite"></p>
     </form>
-    <div class="comment-list" aria-live="polite">
-      <h3>Komentar</h3>
-      <div id="commentItems"><p class="comment-empty">Belum ada komentar. Jadilah yang pertama berkomentar!</p></div>
-    </div>
   </div>
   </div>
 </section>
@@ -172,52 +194,41 @@ a{color:inherit;text-decoration:none}
 <div class="footer-bottom">© 2026 RayziooSTORE. All Rights Reserved.<div class="footer-tagline"><span>///</span> Rakit. Custom. Pamerkan. <span>///</span></div></div></footer>
 <script>
 (() => {
-  const form = document.getElementById('commentForm');
-  const nameInput = document.getElementById('commentName');
-  const textInput = document.getElementById('commentText');
-  const commentItems = document.getElementById('commentItems');
-  const storageKey = 'rayzioostore-kontak-comments-v1';
-  let comments = [];
-
-  try {
-    comments = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    if (!Array.isArray(comments)) comments = [];
-  } catch (error) {
-    comments = [];
-  }
-
-  function renderComments() {
-    commentItems.replaceChildren();
-    if (!comments.length) {
-      const empty = document.createElement('p');
-      empty.className = 'comment-empty';
-      empty.textContent = 'Belum ada komentar. Jadilah yang pertama berkomentar!';
-      commentItems.appendChild(empty);
-      return;
-    }
-    comments.slice().reverse().forEach((comment) => {
-      const entry = document.createElement('article');
-      entry.className = 'comment-entry';
-      const author = document.createElement('strong');
-      author.textContent = comment.name;
-      const message = document.createElement('p');
-      message.textContent = comment.text;
-      entry.append(author, message);
-      commentItems.appendChild(entry);
-    });
-  }
-
+  const form = document.getElementById('complaintForm');
+  const status = document.getElementById('complaintStatus');
+  const whatsappNumber = '6283836731024';
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const name = nameInput.value.trim();
-    const text = textInput.value.trim();
-    if (!name || !text) return;
-    comments.push({ name, text, createdAt: new Date().toISOString() });
-    try { localStorage.setItem(storageKey, JSON.stringify(comments)); } catch (error) { /* tetap tampil selama halaman terbuka */ }
-    renderComments();
-    form.reset();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const name = data.get('name').trim();
+    const phone = data.get('phone').trim();
+    const email = data.get('email').trim();
+    const type = data.get('type');
+    const order = data.get('order').trim();
+    const details = data.get('details').trim();
+    const message = [
+      '*PENGADUAN PELANGGAN - RayziooSTORE*',
+      '',
+      'Nama: ' + name,
+      'Nomor WhatsApp: ' + phone,
+      'Email: ' + (email || '-'),
+      'Jenis pengaduan: ' + type,
+      'Nomor pesanan: ' + (order || '-'),
+      '',
+      'Uraian pengaduan:',
+      details
+    ].join('\n');
+    const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
+    const popup = window.open(url, '_blank');
+    if (popup) {
+      popup.opener = null;
+      status.textContent = 'WhatsApp terbuka dengan pesan pengaduan Anda. Tekan Kirim di WhatsApp untuk mengirimnya.';
+    } else {
+      status.textContent = 'Membuka WhatsApp dengan pesan pengaduan Anda.';
+      window.location.href = url;
+    }
   });
-  renderComments();
 })();
 </script>
 </body>
